@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="iv_device_icon" type="id" />
+    <item name="tv_device_name" type="id" />
+    <item name="tv_device_ip" type="id" />
+    <item name="btn_connect_device" type="id" />
+</resources>

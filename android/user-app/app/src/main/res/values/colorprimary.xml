@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- colorPrimary 通常用于应用主要色调，比如ActionBar背景等 -->
+    <!-- 这里以蓝色为例，#2196F3 是常见的 Material Design 蓝色调，可根据需求替换 -->
+    <color name="colorPrimary">#2196F3</color>
+</resources>

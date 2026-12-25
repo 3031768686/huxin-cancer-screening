@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Display Wallpaper
+Comment=Fullscreen picture on external display
+Exec=/home/a30317/display_wallpaper.py
+X-GNOME-Autostart-enabled=false
+NoDisplay=true

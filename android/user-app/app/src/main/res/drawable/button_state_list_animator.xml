@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 按钮按下状态的动画 -->
+    <item android:state_pressed="true">
+        <set>
+            <!-- 缩小动画 -->
+            <objectAnimator
+                android:propertyName="scaleX"
+                android:valueTo="0.95"
+                android:valueType="floatType"
+                android:duration="150"/>
+            <objectAnimator
+                android:propertyName="scaleY"
+                android:valueTo="0.95"
+                android:valueType="floatType"
+                android:duration="150"/>
+        </set>
+    </item>
+    <!-- 按钮默认状态的动画 -->
+    <item>
+        <set>
+            <!-- 恢复正常大小的动画 -->
+            <objectAnimator
+                android:propertyName="scaleX"
+                android:valueTo="1.0"
+                android:valueType="floatType"
+                android:duration="150"/>
+            <objectAnimator
+                android:propertyName="scaleY"
+                android:valueTo="1.0"
+                android:valueType="floatType"
+                android:duration="150"/>
+        </set>
+    </item>
+</selector>

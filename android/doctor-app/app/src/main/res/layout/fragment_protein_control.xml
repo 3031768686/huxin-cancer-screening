@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/light_color"
+    android:fillViewport="true"
+    tools:context="com.geeksville.mesh.ui.ProteinControlFragment">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <!-- 左侧控制面板卡片 -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/proteinControlPanelCard"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginEnd="8dp"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/proteinLiveFeedCard"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.0">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- 第一行，用于水平放置两个蠕动泵的状态 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:orientation="horizontal">
+
+                    <!-- 血清泵 (1号) 状态 -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <!-- ID MODIFIED -->
+                        <ImageView
+                            android:id="@+id/serumPumpStatusIndicator"
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="8dp"
+                            android:contentDescription="蠕动泵（血清）状态指示"
+                            android:src="@drawable/status_indicator_inactive" />
+
+                        <!-- ID MODIFIED -->
+                        <TextView
+                            android:id="@+id/serumPumpStatusText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="蠕动泵（血清）: 待机" />
+                    </LinearLayout>
+
+                    <!-- 缓冲液泵 (3号) 状态 -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <!-- ID MODIFIED -->
+                        <ImageView
+                            android:id="@+id/bufferPumpStatusIndicator"
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="8dp"
+                            android:contentDescription="蠕动泵（缓冲液）状态指示"
+                            android:src="@drawable/status_indicator_inactive" />
+
+                        <!-- ID MODIFIED -->
+                        <TextView
+                            android:id="@+id/bufferPumpStatusText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="蠕动泵（缓冲液）: 待机" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:orientation="horizontal">
+
+                    <!-- LED 灯状态 -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <ImageView
+                            android:id="@+id/ledStatusIndicator"
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="8dp"
+                            android:src="@drawable/status_indicator_inactive"
+                            android:contentDescription="LED灯状态指示" />
+
+                        <TextView
+                            android:id="@+id/ledStatusText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="LED灯: 待机" />
+                    </LinearLayout>
+
+                    <!-- 相机状态 -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <ImageView
+                            android:id="@+id/proteinCameraStatusIndicator"
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="8dp"
+                            android:src="@drawable/status_indicator_inactive"
+                            android:contentDescription="相机状态指示" />
+                        <TextView
+                            android:id="@+id/proteinCameraStatusText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="@string/camera_status_off" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 控制按钮 -->
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="start|center_vertical"
+                        android:orientation="horizontal">
+
+                        <!-- ID MODIFIED -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnAddSerum"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:text="加入血清"
+                            android:textColor="@color/colorAdvancedBackground"
+                            app:backgroundTint="#3D60BD" />
+
+                        <!-- NEWLY ADDED BUTTON (based on your request) -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnAddBuffer"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:text="加入缓冲液"
+                            android:textColor="@color/colorAdvancedBackground"
+                            app:backgroundTint="#3D60BD" />
+
+                        <!-- ID MODIFIED -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/openProteinCameraButton"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:text="@string/open_camera"
+                            android:textColor="@color/black"/>
+
+                        <!-- ID MODIFIED -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/captureProteinButton"
+                            style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:enabled="false"
+                            android:text="@string/capture_analyze"
+                            android:textColor="@color/colorAdvancedBackground"
+                            app:backgroundTint="#89CE8C" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+
+                <!-- 进度条 -->
+                <LinearLayout
+                    android:id="@+id/proteinProgressContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="16dp"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="4dp">
+
+                        <TextView
+                            android:id="@+id/proteinProgressStatusText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentStart="true"
+                            android:text="冲洗进度" />
+                    </RelativeLayout>
+                    <ProgressBar
+                        android:id="@+id/proteinProgressBar"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:max="100"
+                        android:progress="0" />
+                </LinearLayout>
+
+                <!-- 最终图像标题 -->
+                <TextView
+                    style="@style/TextAppearance.MaterialComponents.Subtitle1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:drawablePadding="8dp"
+                    android:text="@string/final_image_title" />
+
+                <!-- 最终图像容器 -->
+                <FrameLayout
+                    android:id="@+id/proteinCapturedImageContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:background="@color/placeholder_background">
+                    <ImageView
+                        android:id="@+id/imgProteinCaptured"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerInside" />
+                    <TextView
+                        android:id="@+id/txtProteinCapturedPlaceholder"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:drawablePadding="8dp"
+                        android:gravity="center"
+                        android:text="@string/final_image_title"
+                        app:drawableTopCompat="@drawable/ic_image_placeholder" />
+                </FrameLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- 右侧实时图像卡片 -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/proteinLiveFeedCard"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="8dp"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            app:layout_constraintBottom_toTopOf="@+id/proteinResultContainer"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintStart_toEndOf="@+id/proteinControlPanelCard"
+            app:layout_constraintTop_toTopOf="@+id/proteinControlPanelCard">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="16dp">
+                <TextView
+                    style="@style/TextAppearance.MaterialComponents.Headline6"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:drawablePadding="8dp"
+                    android:text="实时图像"
+                    android:textColor="@color/black" />
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:background="@color/live_feed_background">
+                    <WebView
+                        android:id="@+id/imgProteinLiveFeed"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerInside"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/txtProteinLiveFeedPlaceholder"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:drawablePadding="8dp"
+                        android:gravity="center"
+                        android:text="实时图像"
+                        android:textColor="@color/white"/>
+                </FrameLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- 分析结果容器 -->
+        <LinearLayout
+            android:id="@+id/proteinResultContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/result_background_border"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/proteinLiveFeedCard"
+            app:layout_constraintStart_toStartOf="@+id/proteinLiveFeedCard"
+            app:layout_constraintTop_toBottomOf="@+id/proteinLiveFeedCard"
+            tools:visibility="visible">
+
+            <TextView
+                style="@style/TextAppearance.MaterialComponents.Subtitle1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:drawablePadding="8dp"
+                android:text="分析结果"
+                android:textColor="@color/black" />
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_marginEnd="16dp"
+                    android:layout_toStartOf="@id/proteinResultValues"
+                    android:orientation="vertical">
+                    <TextView
+                        android:id="@+id/txtProteinTestItem"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        tools:text="检测项目: 肿瘤标志物"/>
+                    <TextView
+                        android:id="@+id/txtProteinTestMethod"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        tools:text="检测方法: 免疫分析法"/>
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/proteinResultValues"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:gravity="end"
+                    android:orientation="vertical">
+                    <TextView
+                        android:id="@+id/txtProteinResultValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        tools:text="结果: 阳性"
+                        android:textColor="@color/danger_color"
+                        android:textStyle="bold"/>
+                    <TextView
+                        android:id="@+id/txtProteinConcentration"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        tools:text="浓度: 35.2 ng/mL"/>
+                </LinearLayout>
+            </RelativeLayout>
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

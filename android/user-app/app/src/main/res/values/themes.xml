@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- 可添加主题基础属性，如颜色等 -->
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar" parent="AppTheme">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+<!--    <style name="Theme.MyApplication" parent="Theme.MaterialComponents.DayNight">-->
+<!--        &lt;!&ndash; 主题属性 &ndash;&gt;-->
+<!--    </style>-->
+</resources>

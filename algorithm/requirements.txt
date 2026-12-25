@@ -1,0 +1,7 @@
+# 参考实现基础依赖
+numpy>=1.24
+opencv-python>=4.8
+requests>=2.31
+
+# 可选：启用 YOLOv8 后端时安装
+# ultralytics>=8.0

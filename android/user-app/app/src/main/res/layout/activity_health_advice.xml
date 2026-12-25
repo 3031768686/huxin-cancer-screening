@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF8FA">
+
+    <!-- 固定标题栏 -->
+    <LinearLayout
+        android:id="@+id/titleContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="20dp"
+        android:background="@drawable/gradient_light_pink"
+        android:clipToOutline="true"
+        android:elevation="6dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="健康建议"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:shadowRadius="2"
+            android:shadowColor="#33000000" />
+    </LinearLayout>
+
+    <!-- 固定在底部的返回按钮 -->
+    <Button
+        android:id="@+id/btnBackthree"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:text="返回首页"
+        android:textSize="24sp"
+        android:gravity="center"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/gradient_light_pink"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        app:backgroundTint="@null"/>
+
+    <!-- 可滚动内容区域（位于标题栏和按钮之间） -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:padding="16dp"
+        android:clipToPadding="false"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintTop_toBottomOf="@id/titleContainer"
+        app:layout_constraintBottom_toTopOf="@id/btnBackthree"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- 检查结果卡片 -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/resultCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#FFEFF4"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:id="@+id/tvResultTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="检查结果"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="#333333"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                    <!-- 原有卡片内容保持不变 -->
+                    <TextView
+                        android:id="@+id/tvBreastResult"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="乳腺癌筛查结果："
+                        android:textSize="16sp"
+                        android:textColor="#666666"
+                        app:layout_constraintTop_toBottomOf="@id/tvResultTitle"
+                        app:layout_constraintStart_toStartOf="parent"
+                        android:layout_marginTop="16dp" />
+
+                    <TextView
+                        android:id="@+id/tvBreastStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="低风险"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#4CAF50"
+                        app:layout_constraintTop_toBottomOf="@id/tvBreastResult"
+                        app:layout_constraintStart_toStartOf="parent"
+                        android:layout_marginTop="4dp" />
+
+                    <TextView
+                        android:id="@+id/tvCervicalResult"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="宫颈癌筛查结果："
+                        android:textSize="16sp"
+                        android:textColor="#666666"
+                        app:layout_constraintTop_toBottomOf="@id/tvBreastStatus"
+                        app:layout_constraintStart_toStartOf="parent"
+                        android:layout_marginTop="16dp" />
+
+                    <TextView
+                        android:id="@+id/tvCervicalStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="未见异常"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#4CAF50"
+                        app:layout_constraintTop_toBottomOf="@id/tvCervicalResult"
+                        app:layout_constraintStart_toStartOf="parent"
+                        android:layout_marginTop="4dp" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- 建议内容卡片 -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/adviceCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp"
+                app:layout_constraintTop_toBottomOf="@id/resultCard">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#FFEFF4"
+                    android:padding="20dp">
+
+                    <!-- 原有卡片内容保持不变 -->
+                    <TextView
+                        android:id="@+id/tvAdviceTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="健康建议"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="#333333"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvBreastAdviceTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="乳腺癌健康建议："
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#F06292"
+                        app:layout_constraintTop_toBottomOf="@id/tvAdviceTitle"
+                        app:layout_constraintStart_toStartOf="parent"
+                        android:layout_marginTop="16dp" />
+
+                    <TextView
+                        android:id="@+id/tvBreastAdvice"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="1. 建议每年进行一次乳腺超声检查\n2. 保持健康的生活方式，均衡饮食，适量运动\n3. 定期自我检查乳腺，发现异常及时就医"
+                        android:textSize="16sp"
+                        android:textColor="#666666"
+                        android:lineSpacingExtra="4dp"
+                        app:layout_constraintTop_toBottomOf="@id/tvBreastAdviceTitle"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        android:layout_marginTop="8dp" />
+
+                    <TextView
+                        android:id="@+id/tvCervicalAdviceTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="宫颈癌健康建议："
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#F06292"
+                        app:layout_constraintTop_toBottomOf="@id/tvBreastAdvice"
+                        app:layout_constraintStart_toStartOf="parent"
+                        android:layout_marginTop="24dp" />
+
+                    <TextView
+                        android:id="@+id/tvCervicalAdvice"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="1. 建议每3年进行一次TCT检查，每5年进行一次HPV检查\n2. 保持个人卫生，避免不洁性行为\n3. 可以考虑接种HPV疫苗，降低感染风险"
+                        android:textSize="16sp"
+                        android:textColor="#666666"
+                        android:lineSpacingExtra="4dp"
+                        app:layout_constraintTop_toBottomOf="@id/tvCervicalAdviceTitle"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        android:layout_marginTop="8dp" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- 底部留白（确保最后一项内容不被按钮遮挡） -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                app:layout_constraintTop_toBottomOf="@id/adviceCard"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

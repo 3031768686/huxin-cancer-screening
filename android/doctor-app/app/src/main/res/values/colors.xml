@@ -1,0 +1,67 @@
+<resources>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorPrimary">#67EA94</color>
+    <color name="colorPrimaryDark">#67EA94</color>
+    <color name="colorMsg">#F2F2F2</color>
+    <color name="colorMyMsg">#EDEAF4</color>
+    <color name="colorAdvancedBackground">#FFFFFF</color>
+    <color name="colorIconTint">#000000</color>
+    <color name="colorMenuItem">#000000</color>
+    <color name="selectedColor">#A9A9A9</color>
+    <color name="unselectedColor">#212121</color>
+    <color name="buttonColor">#67EA94</color>
+    <color name="colourGrey">#535353</color>
+    <color name="colorAnnotation">#0288D1</color>
+    <color name="black">#000000</color>
+    <color name="toolbarBackground">#67EA94</color>
+    <color name="toolbarText">#FFFFFF</color>
+    <color name="gray">#808080</color>
+    <color name="blockDefaultColor">#A9A9A9</color>
+    <color name="blockGreen">#00FF00</color>
+    <color name="blockRed">#FF0000</color>
+    <color name="selectedItemColor">#808080</color>
+    <color name="darkGray">#A9A9A9</color>
+    <color name="white">#FFFFFF</color>
+
+
+
+    <!-- 从 CSS 转换的自定义颜色 -->
+    <color name="primary_color">#5d6bb0</color>
+    <color name="primary_light">#8e9ed6</color>
+    <color name="primary_dark">#3a4a8f</color>   <!-- 用于标题 -->
+    <color name="secondary_color">#6bb0a1</color>
+    <color name="dark_color">#4a5568</color>
+    <color name="light_color">#f7fafc</color>
+    <color name="text_color">#2d3748</color>
+    <color name="text_light">#718096</color>
+    <color name="success_color">#48bb78</color> <!-- 用于成功按钮背景 -->
+    <color name="warning_color">#ed8936</color>
+    <color name="danger_color">#f56565</color>   <!-- 用于错误/阳性结果文本，以及非激活指示灯 -->
+    <color name="info_color">#4299e1</color>
+
+    <!-- 布局中直接引用的颜色 -->
+    <color name="status_indicator_inactive">@color/danger_color</color> <!-- 非激活指示灯 -->
+    <color name="status_indicator_active">@color/success_color</color>  <!-- 激活指示灯 -->
+    <color name="placeholder_background">#E0E0E0</color>          <!-- 图像占位符背景 -->
+    <color name="live_feed_background">#2c2c2c</color>          <!-- 实时监控背景 -->
+    <color name="result_background">@color/white</color>           <!-- 结果区域背景 -->
+    <color name="light_gray_border">#E0E0E0</color>           <!-- 结果区域边框颜色 -->
+
+
+
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="dark_gray">#FF404040</color>
+    <color name="light_gray">#FFF5F5F5</color>
+    <color name="table_header">#F5F5F5</color>
+
+    <color name="Primary">#6200EE</color>
+    <color name="PrimaryDark">#3700B3</color> <!-- 你可能已经有这个了，或者需要这个名字 -->
+    <color name="colorAccent">#03DAC5</color>
+
+    <!-- 添加缺失的颜色 -->
+    <color name="primaryDark">#3700B3</color>  <!-- 示例值，替换为你需要的颜色 -->
+    <color name="primaryText">#212121</color>  <!-- 示例值，替换为你需要的颜色 -->
+
+</resources>

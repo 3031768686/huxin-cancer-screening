@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/light_color"
+    android:fillViewport="true"
+    tools:context="com.geeksville.mesh.ui.PcrControlFragment">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+
+        <!-- 左侧控制面板卡片 -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/controlPanelCard"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginEnd="8dp"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/MaterialCardView"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.0">
+
+            <!-- controlPanelCard 的内部内容 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- ==== 第一行状态 ==== -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:orientation="horizontal">
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <ImageView
+                            android:id="@+id/heaterStatusIndicator"
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="8dp"
+                            android:contentDescription="加热装置状态"
+                            android:src="@drawable/status_indicator_inactive" />
+                        <TextView
+                            android:id="@+id/heaterStatusText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="@string/heater_status_standby" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <ImageView
+                            android:id="@+id/cameraStatusIndicator"
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="8dp"
+                            android:contentDescription="相机状态"
+                            android:src="@drawable/status_indicator_inactive" />
+                        <TextView
+                            android:id="@+id/cameraStatusText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="@string/camera_status_off" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- ==== 第二行状态 ==== -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:orientation="horizontal">
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/peristalticPumpStatusIndicator1"
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="8dp"
+                            android:contentDescription="蠕动泵（血清）状态指示"
+                            android:src="@drawable/status_indicator_inactive" />
+                        <TextView
+                            android:id="@+id/peristalticPumpStatusText1"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="蠕动泵（血清）: 待机" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <ImageView
+                            android:id="@+id/peristalticPumpStatusIndicator2"
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="8dp"
+                            android:contentDescription="蠕动泵（石蜡油）状态指示"
+                            android:src="@drawable/status_indicator_inactive" />
+                        <TextView
+                            android:id="@+id/peristalticPumpStatusText2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="蠕动泵（石蜡油）: 待机" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- ==== 新增：LED灯状态 ==== -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:orientation="horizontal">
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+                        <ImageView
+                            android:id="@+id/ledLightIndicator"
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:layout_marginStart="8dp"
+                            android:contentDescription="LED灯状态"
+                            android:src="@drawable/status_indicator_inactive" />
+
+                        <TextView
+                            android:id="@+id/ledLightStatus"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="LED灯: 待机" />
+                    </LinearLayout>
+                    <!-- 保留一个空的LinearLayout以维持对齐 -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="horizontal"/>
+                </LinearLayout>
+
+
+                <!-- ==== 控制按钮 ==== -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:gravity="start|center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAddSerum"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:text="加入血清"
+                        android:textColor="@color/colorAdvancedBackground"
+                        app:backgroundTint="#3D60BD"
+                        app:iconTint="#020202" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAddParaffinOil"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:text="加入石蜡油"
+                        android:textColor="@color/colorAdvancedBackground"
+                        app:backgroundTint="#3D60BD"
+                        app:iconTint="#020202" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnStartPcr"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:text="开始加热"
+                        android:textColor="@color/colorAdvancedBackground"
+                        app:backgroundTint="#3D60BD"
+                        app:iconTint="#FFFFFF"
+                        app:rippleColor="#3A3232" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnToggleCamera"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:text="@string/open_camera"
+                        android:textColor="@color/black"
+                        app:iconTint="#020202" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCapturePcr"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:enabled="false"
+                        android:text="@string/capture_analyze"
+                        android:textColor="@color/colorAdvancedBackground"
+                        app:backgroundTint="#89CE8C"
+                        app:iconTint="#FFFFFF" />
+                </LinearLayout>
+
+                <!-- ==== 进度条 ==== -->
+                <LinearLayout
+                    android:id="@+id/pcrProgressContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="16dp"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="4dp">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentStart="true"
+                            android:text="加热时间"
+                            android:textColor="@color/black" />
+                        <TextView
+                            android:id="@+id/pcrTimeRemaining"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:text="40:00" />
+                    </RelativeLayout>
+                    <ProgressBar
+                        android:id="@+id/pcrProgressBar"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:max="100"
+                        android:progress="0" />
+                </LinearLayout>
+
+                <!-- ==== 最终图像 ==== -->
+                <TextView
+                    style="@style/TextAppearance.MaterialComponents.Subtitle1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:drawablePadding="8dp"
+                    android:text="@string/final_image_title" />
+                <FrameLayout
+                    android:id="@+id/capturedImageContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:layout_marginBottom="0dp"
+                    android:background="@color/placeholder_background">
+                    <ImageView
+                        android:id="@+id/imgPcrCaptured"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="1"
+                        android:scaleType="centerCrop" />
+                    <TextView
+                        android:id="@+id/txtPcrCapturedPlaceholder"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:drawablePadding="8dp"
+                        android:gravity="center"
+                        android:text="@string/final_image_title"
+                        app:drawableTopCompat="@drawable/ic_image_placeholder" />
+                </FrameLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- 右侧实时图像卡片 -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/MaterialCardView"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="4dp"
+            app:layout_constraintBottom_toTopOf="@+id/pcrResultContainer"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_weight="1"
+            app:layout_constraintStart_toEndOf="@+id/controlPanelCard"
+            app:layout_constraintTop_toTopOf="@+id/controlPanelCard"
+            app:layout_constraintBottom_toBottomOf="@+id/controlPanelCard"
+            >
+
+            <!-- liveFeedCard 的内部内容保持【完全不变】 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:padding="16dp">
+                <TextView
+                    style="@style/TextAppearance.MaterialComponents.Headline6"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:drawablePadding="8dp"
+                    android:text="@string/live_placeholder"
+                    android:textColor="@color/black" />
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:background="@color/live_feed_background">
+                    <WebView
+                        android:id="@+id/imgPcrLiveFeed"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="1"
+                        android:visibility="gone"/>
+                    <TextView
+                        android:id="@+id/txtPcrLiveFeedPlaceholder"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:drawablePadding="8dp"
+                        android:gravity="center"
+                        android:text="@string/live_placeholder"
+                        android:textColor="@color/white"
+                        app:drawableTopCompat="@drawable/ic_dna_placeholder" />
+                </FrameLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+
+        <LinearLayout
+            android:id="@+id/pcrResultContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/result_background_border"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:visibility="visible"
+            app:layout_constraintTop_toBottomOf="@+id/MaterialCardView"
+            app:layout_constraintStart_toStartOf="@+id/MaterialCardView"
+            app:layout_constraintEnd_toEndOf="@+id/MaterialCardView"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintVertical_bias="0.0"
+            tools:visibility="visible">
+            <!-- ... 结果容器内部内容保持【完全不变】 ... -->
+            <TextView
+                style="@style/TextAppearance.MaterialComponents.Subtitle1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:drawablePadding="8dp"
+                android:text="分析结果"
+                android:textColor="@color/black" />
+            <TextView
+                android:id="@+id/txtPcrResultTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:text="1"
+                android:textStyle="bold" />
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_marginEnd="16dp"
+                    android:layout_toStartOf="@id/pcrResultValues"
+                    android:orientation="vertical">
+                    <TextView
+                        android:id="@+id/txtPcrTestItem"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="1" />
+                    <TextView
+                        android:id="@+id/txtPcrTestMethod"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="1" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/pcrResultValues"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:gravity="end"
+                    android:orientation="vertical">
+                    <TextView
+                        android:id="@+id/txtPcrResultValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="1"
+                        android:textColor="@color/danger_color"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/txtPcrResultCt"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="1" />
+                </LinearLayout>
+            </RelativeLayout>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_share_image"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginTop="8dp"
+                android:text="发送给用户"
+                android:textColor="@color/black"
+                android:visibility="gone"
+                tools:visibility="visible" />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.core.widget.NestedScrollView>

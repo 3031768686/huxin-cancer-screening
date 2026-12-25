@@ -1,0 +1,877 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/darkGray"
+    android:padding="8dp">
+
+<!--    <Button-->
+<!--        android:id="@+id/hiddenButton1"-->
+<!--        android:layout_width="64dp"-->
+<!--        android:layout_height="64dp"-->
+<!--        android:background="@android:color/transparent"-->
+<!--        app:layout_constraintBottom_toBottomOf="parent"-->
+<!--        app:layout_constraintStart_toStartOf="parent"-->
+<!--        android:layout_margin="16dp"/>-->
+
+<!--    <Button-->
+<!--        android:id="@+id/hiddenButton2"-->
+<!--        android:layout_width="64dp"-->
+<!--        android:layout_height="64dp"-->
+<!--        android:background="@android:color/transparent"-->
+<!--        app:layout_constraintBottom_toBottomOf="parent"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        android:layout_margin="16dp"/>-->
+
+<!--    <Button-->
+<!--        android:id="@+id/hiddenButton3"-->
+<!--        android:layout_width="64dp"-->
+<!--        android:layout_height="64dp"-->
+<!--        android:background="@android:color/transparent"-->
+<!--        android:layout_marginBottom="32dp"-->
+<!--        app:layout_constraintBottom_toTopOf="@id/hiddenButton2"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        android:layout_margin="16dp"/>-->
+
+    <!-- Toolbar -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/MyToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/darkGray"
+        app:layout_constraintTop_toTopOf="parent"
+        app:navigationIcon="?android:attr/homeAsUpIndicator" />
+
+    <!-- RecyclerView (隐藏) -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/messageListView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        android:layout_margin="8dp"
+        android:contentDescription="@string/text_messages"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintBottom_toTopOf="@id/quickChatLayout"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/blockContainer"
+        app:layout_constraintWidth_percent="0.5" />
+
+    <!-- ScrollView -->
+    <ScrollView
+        android:id="@+id/blockContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_margin="8dp"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintBottom_toTopOf="@id/quickChatLayout"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintWidth_percent="0.75"
+        android:background="@color/white">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="8dp"
+            android:gravity="center">
+
+            <!-- 核酸检测区域 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="核酸检测区域"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp"
+                android:textColor="@color/black" />
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="4"
+                android:orientation="horizontal"
+                android:layout_marginBottom="16dp">
+
+                <!-- Block 1 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="新型冠状病毒"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block1"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+                <!-- Block 2 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="马尔堡病毒"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block2"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+                <!-- Block 3 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="拉沙病毒"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block3"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+                <!-- Block 4 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="马秋波病毒"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block4"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+                <!-- Block 5 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="中东呼吸综合征 (MERS) 冠状病毒"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block5"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+                <!-- Block 6 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="西方马脑炎病毒"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block6"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+                <!-- Block 7 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="委内瑞拉马脑病毒"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block7"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+                <!-- Block 8 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="尼帕病毒"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block8"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+                <!-- Block 9 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="日本脑炎病毒"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block9"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+                <!-- Block 10 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="埃博拉病毒"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block10"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+                <!-- Block 11 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="汉坦病毒"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block11"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+                <!-- Block 12 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="天花病毒"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block12"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+                <!-- Block 13 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="严重急性呼吸综合征 (SARS) 冠状病毒"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block13"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+                <!-- Block 14 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="登革热病毒"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block14"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+                <!-- Block 15 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="东方马脑炎病毒"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block15"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+                <!-- Block 16 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="质控"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block16"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+            </GridLayout>
+
+            <!-- 免疫检测区域 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="免疫检测区域"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:textColor="@color/black"/>
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="4"
+                android:orientation="horizontal"
+                android:layout_marginBottom="16dp">
+
+                <!-- Block 17 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="A型肉毒素"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block17"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+                <!-- Block 18 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="蓖麻毒素"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block18"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+                <!-- Block 19 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="相思子毒素"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block19"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+                <!-- Block 20 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="金黄色葡萄球菌肠毒素B"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block20"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+                <!-- Block 21 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="β-银环蛇毒素"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block21"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+                <!-- Block 22 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="T-2毒素"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block22"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+                <!-- Block 23 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="伏马毒素"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block23"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+                <!-- Block 24 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="呕吐毒素"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block24"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+                <!-- Block 25 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="霍乱毒素"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block25"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+                <!-- Block 26 -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:layout_margin="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="志贺毒素"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/black"/>
+                    <View
+                        android:id="@+id/block26"
+                        style="@style/BlockStyle"
+                        android:background="@color/colorAnnotation"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"/>
+                </LinearLayout>
+
+            </GridLayout>
+
+            <!-- 气溶胶报警区域 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="气溶胶报警区域"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:textColor="@color/black"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center">
+                <View
+                    android:id="@+id/block27"
+                    style="@style/BlockStyle"
+                    android:background="@color/colorAnnotation"
+                    android:layout_width="400dp"
+                    android:layout_height="80dp"/>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Quick Chat Layout -->
+    <LinearLayout
+        android:id="@+id/quickChatLayout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:padding="8dp"
+        app:layout_constraintTop_toBottomOf="@id/blockContainer"
+        app:layout_constraintBottom_toTopOf="@id/buttonContainer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Button Container -->
+    <LinearLayout
+        android:id="@+id/buttonContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:padding="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_margin="8dp">
+
+        <Button
+            android:id="@+id/buttonA"
+            android:layout_width="96dp"
+            android:layout_height="64dp"
+            android:text="气溶胶开/关"
+            style="@style/Widget.AppCompat.Button.Colored"
+            android:layout_margin="8dp"
+            android:textColor="@android:color/black"/>
+
+        <Button
+            android:id="@+id/buttonB"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:text="气体采样"
+            style="@style/Widget.AppCompat.Button.Colored"
+            android:layout_margin="8dp"
+            android:textColor="@android:color/black"/>
+
+        <Button
+            android:id="@+id/buttonC"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:text="固体采样"
+            style="@style/Widget.AppCompat.Button.Colored"
+            android:layout_margin="8dp"
+            android:textColor="@android:color/black"/>
+
+        <Button
+            android:id="@+id/buttonJ"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:text="液体采样"
+            style="@style/Widget.AppCompat.Button.Colored"
+            android:layout_margin="8dp"
+            android:textColor="@android:color/black" />
+
+        <Button
+            android:id="@+id/buttonE"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:text="免疫检测"
+            style="@style/Widget.AppCompat.Button.Colored"
+            android:textColor="@android:color/black"
+            android:layout_margin="8dp" />
+
+        <Button
+            android:id="@+id/buttonD"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:text="核酸检测"
+            style="@style/Widget.AppCompat.Button.Colored"
+            android:layout_margin="8dp"
+            android:textColor="@android:color/black"/>
+
+        <Button
+            android:id="@+id/buttonF"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:text="清洗"
+            android:textColor="@android:color/black"
+            style="@style/Widget.AppCompat.Button.Colored"
+            android:layout_margin="8dp" />
+        <Button
+            android:id="@+id/buttonG"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:text="结束/复位"
+            android:textColor="@android:color/black"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="10sp"
+            android:autoSizeMaxTextSize="20sp"
+            android:autoSizeStepGranularity="2sp"
+            style="@style/Widget.AppCompat.Button.Colored"
+            android:layout_margin="8dp" />
+        <Button
+            android:id="@+id/buttonH"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:text="停止"
+            style="@style/Widget.AppCompat.Button.Colored"
+            android:layout_margin="8dp"
+            android:textColor="@android:color/black" />
+
+        <Button
+            android:id="@+id/buttonI"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:text="消杀"
+            style="@style/Widget.AppCompat.Button.Colored"
+            android:layout_margin="8dp"
+            android:textColor="@android:color/black" />
+
+        <Button
+            android:id="@+id/buttonSave"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:text="检测结果"
+            style="@style/Widget.AppCompat.Button.Colored"
+            android:layout_margin="8dp"
+            android:textColor="@android:color/black" />
+
+
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

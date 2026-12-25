@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- res/drawable/border_pink.xml -->
+    <shape xmlns:android="http://schemas.android.com/apk/res/android">
+        <solid android:color="#FFFFFF" /> <!-- 背景颜色（白色） -->
+        <stroke
+            android:width="4dp"
+            android:color="#FF9EBB" /> <!-- 边框颜色（浅粉色） -->
+        <corners android:radius="8dp" /> <!-- 圆角半径 -->
+    </shape>
+</selector>

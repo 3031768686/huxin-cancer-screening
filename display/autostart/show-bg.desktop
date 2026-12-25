@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Show Background Wallpaper
+Comment=开机自动全屏显示壁纸
+Exec=/home/a30317/show_bg.sh
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

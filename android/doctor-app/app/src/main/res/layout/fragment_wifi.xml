@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:colorBackground">
+
+    <!--
+        【修改】
+        保留了核心的连接操作卡片，并让它在垂直和水平方向上都居中，
+        成为界面的唯一焦点。
+    -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_scan_action"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        app:cardElevation="2dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <!-- 【可选】你可以保留或修改这些文本，让界面更友好 -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="连接设备"
+                android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6"
+                android:textSize="30sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="请确保手机和树莓派在同一个Wi-Fi网络下。"
+                android:textAppearance="@style/TextAppearance.MaterialComponents.Body2"
+                android:textColor="?android:attr/textColorSecondary" />
+
+            <!--
+                【核心按钮】
+                这个按钮的 ID 依然是 "btn_scan_devices"，
+                我们的 Kotlin 代码会找到它并赋予它新的连接功能。
+            -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_scan_devices"
+                style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"
+                android:textSize="28sp"
+                app:backgroundTint="@color/colorAnnotation"
+                tools:text="连接"/>
+
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!--
+        【已移除】
+        以下所有与设备列表、扫描动画、提示信息相关的UI元素都已被删除，
+        因为在固定IP模式下不再需要它们。
+        - MaterialDivider
+        - FrameLayout (id: frame_device_list)
+        - RecyclerView (id: rv_devices_list)
+        - ProgressBar (id: progress_bar_scanning)
+        - TextView (id: tv_info_message)
+    -->
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+
+# 运行时产物
+ctc_video_*.mp4
+*.mp4
+*.avi
+*.log
+*.pid
+
+# 第三方安装包 / 备份 / 大文件
+*.deb
+backup/*.tar.gz
+*.tar.gz
+*.zip
+*.pt
+*.pth
+*.onnx
+*.rknn
+*.bin
+*.engine
+*.tflite
+
+# 本地环境与 IDE
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Android 构建产物与本机/敏感配置
+build/
+.gradle/
+.kotlin/
+local.properties
+google-services.json
+keystore.properties
+*.apk
+*.aab
+*.jks
+*.keystore

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Show Wallpaper
+Comment=Fullscreen picture as wallpaper mode
+Exec=python3 /home/a30317/show-wallpaper.py
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=false
+X-GNOME-Autostart-Phase=Applications
+X-GNOME-Autostart-Notify=false

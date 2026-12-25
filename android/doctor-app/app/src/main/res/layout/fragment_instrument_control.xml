@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/light_color"
+    tools:context="com.geeksville.mesh.ui.InstrumentControlFragment"> <!-- 指向你的 Fragment 类 -->
+
+    <!-- TabLayout for switching detection types -->
+    <!-- Icons and text on the same line if desired -->
+
+    <!-- ViewPager2 to display the content of the selected tab -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/instrumentTabLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        app:tabIndicatorColor="@color/primary_color"
+        app:tabInlineLabel="true"
+        app:tabMode="scrollable"
+        app:tabSelectedTextColor="@color/primary_dark"
+        app:tabTextColor="@color/text_light" />
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/instrumentViewPager"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>

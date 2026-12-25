@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">My Application</string>
+    <string name="icon_desc">应用图标</string>
+</resources>

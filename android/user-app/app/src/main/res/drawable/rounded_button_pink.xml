@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 阴影层 -->
+    <item>
+        <shape>
+            <corners android:radius="32dp" />
+            <solid android:color="#80000000" />
+            <padding
+                android:left="0dp"
+                android:top="4dp"
+                android:right="0dp"
+                android:bottom="4dp" />
+        </shape>
+    </item>
+    <!-- 内容层 -->
+    <item>
+        <shape>
+            <corners android:radius="32dp" />
+            <gradient
+                android:startColor="#F06292"
+                android:endColor="#EC407A"
+                android:type="linear" />
+        </shape>
+    </item>
+</layer-list>

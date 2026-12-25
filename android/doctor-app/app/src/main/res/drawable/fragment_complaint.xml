@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="2dp"
+        android:layout_marginBottom="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="主诉"
+                android:textSize="18sp"
+                android:textColor="@color/primaryDark"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/tvChiefComplaint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="右乳疼痛1月余"
+                android:textSize="16sp"
+                android:textColor="@color/primaryText"
+                android:layout_marginBottom="16dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="现病史"
+                android:textSize="18sp"
+                android:textColor="@color/primaryDark"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/tvPresentIllness"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="患者1月前无明显诱因出现右乳疼痛，无放射痛，月经前加重，无乳头溢液，无发热。自行服用乳痛消效果不佳来诊。"
+            android:textSize="16sp"
+            android:textColor="@color/primaryText"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="2dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="既往史"
+                android:textSize="18sp"
+                android:textColor="@color/primaryDark"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/tvPastHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="否认高血压、糖尿病史，2019年行剖宫产手术。"
+                android:textSize="16sp"
+                android:textColor="@color/primaryText"
+                android:layout_marginBottom="16dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="家族史"
+                android:textSize="18sp"
+                android:textColor="@color/primaryDark"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/tvFamilyHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="母亲有乳腺癌病史(55岁确诊)。"
+                android:textSize="16sp"
+                android:textColor="@color/primaryText"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

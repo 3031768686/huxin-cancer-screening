@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Fixed Title Container -->
+    <LinearLayout
+        android:id="@+id/tv_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/gradient_light_pink"
+        android:clipToOutline="true"
+        android:elevation="6dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="20dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:shadowColor="#33000000"
+            android:shadowRadius="2"
+            android:text="初步筛查"
+            android:textColor="#FFFFFF"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Scrollable Content -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@+id/btnBackone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tv_title">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp">
+
+            <!-- ===== 核酸检测区块 ===== -->
+            <TextView
+                android:id="@+id/tv_dna_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@drawable/gradient_light_pink"
+                android:gravity="center"
+                android:text="核酸检测"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tv_dna_image_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:background="@drawable/pink_soft_border"
+                android:gravity="center"
+                android:text="检测图像"
+                android:textColor="#FFB6C1"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@+id/guideline_vertical"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_dna_title" />
+
+            <!-- 检测结果标签 -->
+            <TextView
+                android:id="@+id/tv_dna_result_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:background="@drawable/pink_soft_border"
+                android:gravity="center"
+                android:text="检测结果"
+                android:textColor="#FFB6C1"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/guideline_vertical"
+                app:layout_constraintTop_toBottomOf="@+id/tv_dna_title" />
+
+            <!-- 检测图像 -->
+            <ImageView
+                android:id="@+id/dna_test_image"
+                android:layout_width="0dp"
+                android:layout_height="180dp"
+                android:layout_marginTop="1dp"
+                android:background="#FFFFFF"
+                android:scaleType="centerCrop"
+                android:contentDescription="核酸检测图像"
+                app:layout_constraintEnd_toStartOf="@+id/guideline_vertical"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_dna_image_label" />
+
+            <!-- 检测结果文字（已修改：gravity="center" 水平+垂直居中） -->
+            <TextView
+                android:id="@+id/tv_dna_result"
+                android:layout_width="0dp"
+                android:layout_height="180dp"
+                android:layout_marginTop="1dp"
+                android:background="#FFFFFF"
+                android:gravity="center"
+                android:padding="8dp"
+                android:text="暂无检测数据"
+                android:textColor="#333333"
+                android:textSize="14sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/guideline_vertical"
+                app:layout_constraintTop_toBottomOf="@+id/tv_dna_result_label" />
+
+            <!-- ===== 蛋白质检测区块 ===== -->
+            <TextView
+                android:id="@+id/tv_protein_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/gradient_light_pink"
+                android:gravity="center"
+                android:text="蛋白质检测"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/dna_test_image" />
+
+            <!-- 检测图像标签 -->
+            <TextView
+                android:id="@+id/tv_protein_image_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:background="@drawable/pink_soft_border"
+                android:gravity="center"
+                android:text="检测图像"
+                android:textColor="#FFB6C1"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@+id/guideline_vertical"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_protein_title" />
+
+            <!-- 检测结果标签 -->
+            <TextView
+                android:id="@+id/tv_protein_result_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:background="@drawable/pink_soft_border"
+                android:gravity="center"
+                android:text="检测结果"
+                android:textColor="#FFB6C1"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/guideline_vertical"
+                app:layout_constraintTop_toBottomOf="@+id/tv_protein_title" />
+
+            <!-- 检测图表 -->
+            <ImageView
+                android:id="@+id/protein_test_image"
+                android:layout_width="0dp"
+                android:layout_height="180dp"
+                android:layout_marginTop="1dp"
+                android:background="#FFFFFF"
+                android:scaleType="centerCrop"
+                android:contentDescription="蛋白质检测图像"
+                app:layout_constraintEnd_toStartOf="@+id/guideline_vertical"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_protein_image_label" />
+
+            <!-- 检测结果文字（已修改：gravity="center"） -->
+            <TextView
+                android:id="@+id/tv_protein_result"
+                android:layout_width="0dp"
+                android:layout_height="180dp"
+                android:layout_marginTop="1dp"
+                android:background="#FFFFFF"
+                android:gravity="center"
+                android:padding="8dp"
+                android:text="暂无检测数据"
+                android:textColor="#333333"
+                android:textSize="14sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/guideline_vertical"
+                app:layout_constraintTop_toBottomOf="@+id/tv_protein_result_label" />
+
+            <!-- ===== 循环肿瘤细胞检测区块 ===== -->
+            <TextView
+                android:id="@+id/tv_ctc_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/gradient_light_pink"
+                android:gravity="center"
+                android:text="循环肿瘤细胞检测"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/protein_test_image" />
+
+            <!-- 检测图像标签 -->
+            <TextView
+                android:id="@+id/tv_ctc_image_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:background="@drawable/pink_soft_border"
+                android:gravity="center"
+                android:text="检测图像"
+                android:textColor="#FFB6C1"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@+id/guideline_vertical"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_ctc_title" />
+
+            <!-- 检测结果标签 -->
+            <TextView
+                android:id="@+id/tv_ctc_result_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:background="@drawable/pink_soft_border"
+                android:gravity="center"
+                android:text="检测结果"
+                android:textColor="#FFB6C1"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/guideline_vertical"
+                app:layout_constraintTop_toBottomOf="@+id/tv_ctc_title" />
+
+            <!-- 检测图像 -->
+            <ImageView
+                android:id="@+id/ctc_test_image"
+                android:layout_width="0dp"
+                android:layout_height="180dp"
+                android:layout_marginTop="1dp"
+                android:background="#FFFFFF"
+                android:scaleType="centerCrop"
+                android:contentDescription="CTC检测图像"
+                app:layout_constraintEnd_toStartOf="@+id/guideline_vertical"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_ctc_image_label" />
+
+            <!-- 检测结果文字（已修改：gravity="center"） -->
+            <TextView
+                android:id="@+id/tv_ctc_result"
+                android:layout_width="0dp"
+                android:layout_height="180dp"
+                android:layout_marginTop="1dp"
+                android:background="#FFFFFF"
+                android:gravity="center"
+                android:padding="8dp"
+                android:text="暂无检测数据"
+                android:textColor="#333333"
+                android:textSize="14sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/guideline_vertical"
+                app:layout_constraintTop_toBottomOf="@+id/tv_ctc_result_label" />
+
+            <!-- ===== 阴道分泌物检测区块 ===== -->
+            <TextView
+                android:id="@+id/tv_vd_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/gradient_light_pink"
+                android:gravity="center"
+                android:text="阴道分泌物检测"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/ctc_test_image" />
+
+            <!-- 检测图像标签 -->
+            <TextView
+                android:id="@+id/tv_vd_image_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:background="@drawable/pink_soft_border"
+                android:gravity="center"
+                android:text="检测图像"
+                android:textColor="#FFB6C1"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@+id/guideline_vertical"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_vd_title" />
+
+            <!-- 检测结果标签 -->
+            <TextView
+                android:id="@+id/tv_vd_result_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:background="@drawable/pink_soft_border"
+                android:gravity="center"
+                android:text="检测结果"
+                android:textColor="#FFB6C1"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/guideline_vertical"
+                app:layout_constraintTop_toBottomOf="@+id/tv_vd_title" />
+
+            <!-- 检测图像 -->
+            <ImageView
+                android:id="@+id/vd_test_image"
+                android:layout_width="0dp"
+                android:layout_height="180dp"
+                android:layout_marginTop="1dp"
+                android:background="#FFFFFF"
+                android:scaleType="centerCrop"
+                android:contentDescription="阴道分泌物检测图像"
+                app:layout_constraintEnd_toStartOf="@+id/guideline_vertical"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_vd_image_label" />
+
+            <!-- 检测结果文字（已修改：gravity="center"） -->
+            <TextView
+                android:id="@+id/tv_vd_result"
+                android:layout_width="0dp"
+                android:layout_height="180dp"
+                android:layout_marginTop="1dp"
+                android:background="#FFFFFF"
+                android:gravity="center"
+                android:padding="8dp"
+                android:text="暂无检测数据"
+                android:textColor="#333333"
+                android:textSize="14sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/guideline_vertical"
+                app:layout_constraintTop_toBottomOf="@+id/tv_vd_result_label" />
+
+            <!-- ===== 阴道镜检测区块 ===== -->
+            <TextView
+                android:id="@+id/tv_cps_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/gradient_light_pink"
+                android:gravity="center"
+                android:text="阴道镜检测"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/vd_test_image" />
+
+            <!-- 检测图像标签 -->
+            <TextView
+                android:id="@+id/tv_cps_image_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:background="@drawable/pink_soft_border"
+                android:gravity="center"
+                android:text="检测图像"
+                android:textColor="#FFB6C1"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@+id/guideline_vertical"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_cps_title" />
+
+            <!-- 检测结果标签 -->
+            <TextView
+                android:id="@+id/tv_cps_result_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:background="@drawable/pink_soft_border"
+                android:gravity="center"
+                android:text="检测结果"
+                android:textColor="#FFB6C1"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/guideline_vertical"
+                app:layout_constraintTop_toBottomOf="@+id/tv_cps_title" />
+
+            <!-- 检测图像 -->
+            <ImageView
+                android:id="@+id/cps_test_image"
+                android:layout_width="0dp"
+                android:layout_height="180dp"
+                android:layout_marginTop="1dp"
+                android:background="#FFFFFF"
+                android:scaleType="centerCrop"
+                android:contentDescription="阴道镜检测图像"
+                app:layout_constraintEnd_toStartOf="@+id/guideline_vertical"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_cps_image_label" />
+
+            <!-- 检测结果文字（已修改：gravity="center"） -->
+            <TextView
+                android:id="@+id/tv_cps_result"
+                android:layout_width="0dp"
+                android:layout_height="180dp"
+                android:layout_marginTop="1dp"
+                android:background="#FFFFFF"
+                android:gravity="center"
+                android:padding="8dp"
+                android:text="暂无检测数据"
+                android:textColor="#333333"
+                android:textSize="14sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@+id/guideline_vertical"
+                app:layout_constraintTop_toBottomOf="@+id/tv_cps_result_label" />
+
+            <!-- 垂直中线 -->
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline_vertical"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.5" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/btnBackone"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:layout_margin="20dp"
+        android:background="@drawable/gradient_light_pink"
+        android:gravity="center"
+        android:text="返回首页"
+        android:textColor="#FFFFFF"
+        android:textSize="24sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:backgroundTint="@null"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

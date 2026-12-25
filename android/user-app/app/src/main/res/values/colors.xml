@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="pink_light">#FFCDD2</color>
+    <color name="pink_medium">#F06292</color>
+    <color name="pink_dark">#EC407A</color>
+    <color name="pink_ultralight">#FFF5F7</color>
+    <color name="text_dark">#212121</color>
+    <color name="text_medium">#666666</color>
+    <color name="text_light">#333333</color>
+    <color name="status_green">#4CAF50</color>
+    <!-- 新增的颜色资源 -->
+    <color name="green_light">#4CAF50</color> <!-- 宫颈指标：绿色 -->
+    <color name="gray_600">#666666</color>    <!-- 数值文本：深灰色 -->
+    <color name="red">#F44336</color>       <!-- 高风险红色 -->
+    <color name="orange">#FF9800</color>    <!-- 中风险橙色 -->
+    <color name="green">#4CAF50</color>     <!-- 正常绿色 -->
+</resources>

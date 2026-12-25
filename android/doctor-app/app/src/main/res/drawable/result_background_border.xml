@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/result_background" />
+    <stroke android:width="1dp" android:color="@color/light_gray_border" /> <!-- 使用 colors.xml 中定义的颜色 -->
+    <corners android:radius="8dp" />
+</shape>

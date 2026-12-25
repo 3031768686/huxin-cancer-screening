@@ -1,0 +1,859 @@
+================================================================================
+  智能检测设备 - 代码备份整理
+  整理日期: 2026-08-10
+  来源路径: /home/pi/Desktop/temp/
+  原始文件: 1.txt, 2.txt, 3.txt, 4.txt, 5.txt, 520.txt, 整合.txt, all.txt, pt100.txt
+================================================================================
+
+【去重说明】
+  整合.txt 与 all.txt 内容完全相同（均为 Arduino 主控程序-定时版），仅保留一份。
+  520.txt 为 Arduino 主控程序-恒温版（含MAX6675热电偶PID温控）。
+
+================================================================================
+
+一、Arduino 主控程序 — 恒温版（MAX6675热电偶 + PID温控）
+  来源: 520.txt
+  说明: 这是当前正在使用的版本，具备 MAX6675 热电偶 PID 恒温控制（目标60°C），
+        4路蠕动泵、2路LED灯源、步进电机、加热继电器全功能支持。
+================================================================================
+
+#include <Arduino.h>
+#include "max6675.h" // 请确保已在库管理器安装 MAX6675 库
+
+// =================================================================
+// --- 1. 全局硬件引脚定义 (Final Pinout) ---
+// =================================================================
+// -- 热电偶传感器 (MAX6675) - 硬件SPI引脚
+const int THERMO_SO = 50;
+const int THERMO_CS = 10;
+const int THERMO_CLK = 52;
+
+// -- 步进电机 (液体活检)
+const int MOTOR_PUL_PIN = 2;
+const int MOTOR_DIR_PIN = 22;
+
+// -- 灯源 (LEDs)
+const int LED1_PIN = 3; // 灯源1: 用于 核酸检测 / 蛋白质检测
+const int LED2_PIN = 5; // 灯源2: 用于 阴道分泌物 / 液体活检
+
+// -- 加热片 (核酸检测) - 继电器控制
+const int HEATER_RELAY_PIN = 4;
+
+// -- 蠕动泵
+const int PUMP1_IN1 = 26;  // 1号: 核酸 - 血清
+const int PUMP1_IN2 = 27;
+const int PUMP2_IN1 = 28;  // 2号: 核酸 - 石蜡油
+const int PUMP2_IN2 = 29;
+const int PUMP3_IN1 = 30; // 3号: 蛋白 - 血清
+const int PUMP3_IN2 = 31;
+const int PUMP4_IN1 = 32; // 4号: 蛋白 - 缓冲液
+const int PUMP4_IN2 = 33;
+
+
+// =================================================================
+// --- 2. 全局功能参数定义 ---
+// =================================================================
+const int LED1_BRIGHTNESS = 220;
+const int LED2_BRIGHTNESS = 255;
+const int MOTOR_PULSE_DELAY = 500;
+const float TARGET_TEMP = 60.0; // 目标恒温温度点
+
+
+// =================================================================
+// --- 3. 全局对象与状态管理变量 ---
+// =================================================================
+MAX6675 thermocouple(THERMO_CLK, THERMO_CS, THERMO_SO);
+
+bool isLiquidBiopsyRunning = false;
+bool isHeating = false;            // 记录当前是否处于加热任务中
+unsigned long lastProcessTime = 0; // 用于控制每秒读取一次温度的计时器
+
+
+// =================================================================
+// --- 4. 辅助功能函数: 打印操作指南 ---
+// =================================================================
+void printInstructions() {
+  Serial.println("\n------------------------------------");
+  Serial.println("--- 全功能生物检测控制系统 (恒温版) ---");
+  Serial.println("系统待机中，请输入 '场景: 指令'");
+  Serial.println("\n--- 指令列表 ---");
+  Serial.println(" [核酸检测]: 开始加热, 停止加热, 打开相机, 关闭相机, 加入/停止加入血清, 加入/停止加入石蜡油");
+  Serial.println(" [蛋白质检测]: 打开/关闭相机, 加入/停止加入血清, 加入/停止加入缓冲液");
+  Serial.println(" [阴道分泌物]: 开始检测 / 停止检测");
+  Serial.println(" [液体活检]: 开始检测 / 停止检测");
+  Serial.println("------------------------------------");
+}
+
+
+// =================================================================
+// --- 5. SETUP: 初始化 ---
+// =================================================================
+void setup() {
+  Serial.begin(9600);
+
+  // 初始化所有引脚为输出
+  pinMode(MOTOR_PUL_PIN, OUTPUT);
+  pinMode(MOTOR_DIR_PIN, OUTPUT);
+  pinMode(LED1_PIN, OUTPUT);
+  pinMode(LED2_PIN, OUTPUT);
+  pinMode(HEATER_RELAY_PIN, OUTPUT);
+  pinMode(PUMP1_IN1, OUTPUT); pinMode(PUMP1_IN2, OUTPUT);
+  pinMode(PUMP2_IN1, OUTPUT); pinMode(PUMP2_IN2, OUTPUT);
+  pinMode(PUMP3_IN1, OUTPUT); pinMode(PUMP3_IN2, OUTPUT);
+  pinMode(PUMP4_IN1, OUTPUT); pinMode(PUMP4_IN2, OUTPUT);
+
+  // 确保所有设备在启动时都处于关闭状态
+  analogWrite(LED1_PIN, 0);
+  analogWrite(LED2_PIN, 0);
+  digitalWrite(HEATER_RELAY_PIN, LOW);
+  digitalWrite(PUMP1_IN1, LOW); digitalWrite(PUMP1_IN2, LOW);
+  digitalWrite(PUMP2_IN1, LOW); digitalWrite(PUMP2_IN2, LOW);
+  digitalWrite(PUMP3_IN1, LOW); digitalWrite(PUMP3_IN2, LOW);
+  digitalWrite(PUMP4_IN1, LOW); digitalWrite(PUMP4_IN2, LOW);
+  
+  printInstructions();
+}
+
+
+// =================================================================
+// --- 6. 核心指令处理函数 (逻辑分发) ---
+// =================================================================
+
+void handleNucleicAcidCommands(String action) {
+  if (action.equals("开始加热")) {
+    if (!isHeating) {
+      isHeating = true;
+      lastProcessTime = millis();
+      Serial.println("状态: [核酸检测] 恒温加热已启动。目标: 60.0°C (手动停止)");
+    } else {
+      Serial.println("提示: 加热已在进行中。");
+    }
+  } 
+  else if (action.equals("停止加热")) {
+    if (isHeating) {
+      isHeating = false;
+      digitalWrite(HEATER_RELAY_PIN, LOW);
+      Serial.println("状态: [核酸检测] 加热任务已手动停止。");
+      printInstructions();
+    }
+  }
+  else if (action.equals("打开相机")) {
+    analogWrite(LED1_PIN, LED1_BRIGHTNESS);
+    Serial.println("状态: [核酸检测] 灯源1已打开。");
+  } else if (action.equals("关闭相机")) {
+    analogWrite(LED1_PIN, 0);
+    Serial.println("状态: [核酸检测] 灯源1已关闭。");
+  } else if (action.equals("加入血清")) {
+    digitalWrite(PUMP1_IN1, HIGH); digitalWrite(PUMP1_IN2, LOW);
+    Serial.println("状态: [核酸检测] 蠕动泵1(血清)已启动。");
+  } else if (action.equals("停止加入血清")) {
+    digitalWrite(PUMP1_IN1, LOW); digitalWrite(PUMP1_IN2, LOW);
+    Serial.println("状态: [核酸检测] 蠕动泵1(血清)已停止。");
+  } else if (action.equals("加入石蜡油")) {
+    digitalWrite(PUMP2_IN1, HIGH); digitalWrite(PUMP2_IN2, LOW);
+    Serial.println("状态: [核酸检测] 蠕动泵2(石蜡油)已启动。");
+  } else if (action.equals("停止加入石蜡油")) {
+    digitalWrite(PUMP2_IN1, LOW); digitalWrite(PUMP2_IN2, LOW);
+    Serial.println("状态: [核酸检测] 蠕动泵2(石蜡油)已停止。");
+  } else {
+    Serial.println("错误: [核酸检测] 场景下无此指令。");
+  }
+}
+
+void handleProteinCommands(String action) {
+  if (action.equals("打开相机")) {
+    analogWrite(LED1_PIN, LED1_BRIGHTNESS);
+    Serial.println("状态: [蛋白质检测] 灯源1已打开。");
+  } else if (action.equals("关闭相机")) {
+    analogWrite(LED1_PIN, 0);
+    Serial.println("状态: [蛋白质检测] 灯源1已关闭。");
+  } else if (action.equals("加入血清")) {
+    digitalWrite(PUMP3_IN1, HIGH); digitalWrite(PUMP3_IN2, LOW);
+    Serial.println("状态: [蛋白质检测] 蠕动泵3(血清)已启动。");
+  } else if (action.equals("停止加入血清")) {
+    digitalWrite(PUMP3_IN1, LOW); digitalWrite(PUMP3_IN2, LOW);
+    Serial.println("状态: [蛋白质检测] 蠕动泵3(血清)已停止。");
+  } else if (action.equals("加入缓冲液")) {
+    digitalWrite(PUMP4_IN1, HIGH); digitalWrite(PUMP4_IN2, LOW);
+    Serial.println("状态: [蛋白质检测] 蠕动泵4(缓冲液)已启动。");
+  } else if (action.equals("停止加入缓冲液")) {
+    digitalWrite(PUMP4_IN1, LOW); digitalWrite(PUMP4_IN2, LOW);
+    Serial.println("状态: [蛋白质检测] 蠕动泵4(缓冲液)已停止。");
+  } else {
+    Serial.println("错误: [蛋白质检测] 场景下无此指令。");
+  }
+}
+
+void handleVaginalSecretionsCommands(String action) {
+  if (action.equals("开始检测")) {
+    analogWrite(LED2_PIN, LED2_BRIGHTNESS);
+    Serial.println("状态: [阴道分泌物] 灯源2已打开。");
+  } else if (action.equals("停止检测")) {
+    analogWrite(LED2_PIN, 0);
+    Serial.println("状态: [阴道分泌物] 灯源2已关闭。");
+  } else {
+    Serial.println("错误: [阴道分泌物] 场景下无此指令。");
+  }
+}
+
+void handleLiquidBiopsyCommands(String action) {
+  if (action.equals("开始检测")) {
+    if (!isLiquidBiopsyRunning) {
+      isLiquidBiopsyRunning = true;
+      digitalWrite(MOTOR_DIR_PIN, HIGH);
+      analogWrite(LED2_PIN, LED2_BRIGHTNESS);
+      Serial.println("状态: [液体活检] 步进电机和灯源2已启动。");
+    } else {
+      Serial.println("提示: [液体活检] 任务已在运行中。");
+    }
+  } else if (action.equals("停止检测")) {
+    if (isLiquidBiopsyRunning) {
+      isLiquidBiopsyRunning = false;
+      analogWrite(LED2_PIN, 0);
+      Serial.println("状态: [液体活检] 步进电机和灯源2已停止。");
+    } else {
+      Serial.println("提示: [液体活检] 任务已经停止。");
+    }
+  } else {
+    Serial.println("错误: [液体活检] 场景下无此指令。");
+  }
+}
+
+
+// =================================================================
+// --- 7. 后台自动任务处理器 (恒温反馈逻辑 + 步进电机) ---
+// =================================================================
+void handleBackgroundTasks() {
+  
+  // --- 核心恒温反馈控制逻辑 (仅在加热开启时执行) ---
+  if (isHeating) {
+    unsigned long currentTime = millis();
+    if (currentTime - lastProcessTime >= 1000) {
+      lastProcessTime = currentTime;
+      
+      float currentTemp = thermocouple.readCelsius();
+
+      if (isnan(currentTemp)) {
+        digitalWrite(HEATER_RELAY_PIN, LOW);
+        Serial.println("!! 警告: 测温模块读取失败，已切断加热保护 !!");
+      } 
+      else {
+        if (currentTemp < TARGET_TEMP) {
+          digitalWrite(HEATER_RELAY_PIN, HIGH);
+        } else {
+          digitalWrite(HEATER_RELAY_PIN, LOW);
+        }
+        Serial.print(">>> 实时温控 -> 当前温度: ");
+        Serial.print(currentTemp);
+        Serial.print(" °C | 状态: ");
+        Serial.println((currentTemp < TARGET_TEMP) ? "[持续加热中]" : "[已达标-恒温保持]");
+      }
+    }
+  }
+
+  // --- 液体活检任务处理器 (步进电机脉冲) ---
+  if (isLiquidBiopsyRunning) {
+    digitalWrite(MOTOR_PUL_PIN, HIGH);
+    delayMicroseconds(MOTOR_PULSE_DELAY);
+    digitalWrite(MOTOR_PUL_PIN, LOW);
+    delayMicroseconds(MOTOR_PULSE_DELAY);
+  }
+}
+
+
+// =================================================================
+// --- 8. 指令解析与分发 ---
+// =================================================================
+void handleSerialCommands() {
+  if (Serial.available() > 0) {
+    String fullCommand = Serial.readStringUntil('\n');
+    fullCommand.trim();
+    if (fullCommand.length() == 0) return;
+
+    Serial.print("\n>>> 收到指令: ["); Serial.print(fullCommand); Serial.println("]");
+
+    int colonIndex = fullCommand.indexOf(':');
+    String context = "";
+    String action = "";
+
+    if (colonIndex != -1) {
+      context = fullCommand.substring(0, colonIndex);
+      action = fullCommand.substring(colonIndex + 1);
+      action.trim();
+    } else {
+      action = fullCommand;
+    }
+
+    if (context.equals("核酸检测")) handleNucleicAcidCommands(action);
+    else if (context.equals("蛋白质检测")) handleProteinCommands(action);
+    else if (context.equals("阴道分泌物")) handleVaginalSecretionsCommands(action);
+    else if (context.equals("液体活检")) handleLiquidBiopsyCommands(action);
+    else Serial.println("错误: 未知的场景或指令。");
+  }
+}
+
+
+// =================================================================
+// --- 9. 主循环 ---
+// =================================================================
+void loop() {
+  handleSerialCommands();
+  handleBackgroundTasks();
+}
+
+
+================================================================================
+
+二、Arduino 主控程序 — 定时版（无热电偶，定时加热15秒）
+  来源: 整合.txt / all.txt（两份内容相同）
+  说明: 简化版主控程序，与 my_server.py 兼容，但加热用固定计时代替热电偶PID。
+================================================================================
+
+#include <Arduino.h>
+
+// =================================================================
+// --- 1. 全局硬件引脚定义 (Final Pinout) ---
+// =================================================================
+const int MOTOR_PUL_PIN = 2;
+const int MOTOR_DIR_PIN = 22;
+const int LED1_PIN = 3;
+const int LED2_PIN = 5;
+const int HEATER_RELAY_PIN = 4;
+const int PUMP1_IN1 = 26;
+const int PUMP1_IN2 = 27;
+const int PUMP2_IN1 = 28;
+const int PUMP2_IN2 = 29;
+const int PUMP3_IN1 = 30;
+const int PUMP3_IN2 = 31;
+const int PUMP4_IN1 = 32;
+const int PUMP4_IN2 = 33;
+
+const int LED1_BRIGHTNESS = 220;
+const int LED2_BRIGHTNESS = 255;
+const int MOTOR_PULSE_DELAY = 500;
+const unsigned long HEATING_DURATION = 15000; // 15秒
+
+bool isLiquidBiopsyRunning = false;
+bool isHeating = false;
+unsigned long heatingStartTime = 0;
+unsigned long lastPrintTime = 0;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(MOTOR_PUL_PIN, OUTPUT);
+  pinMode(MOTOR_DIR_PIN, OUTPUT);
+  pinMode(LED1_PIN, OUTPUT);
+  pinMode(LED2_PIN, OUTPUT);
+  pinMode(HEATER_RELAY_PIN, OUTPUT);
+  pinMode(PUMP1_IN1, OUTPUT); pinMode(PUMP1_IN2, OUTPUT);
+  pinMode(PUMP2_IN1, OUTPUT); pinMode(PUMP2_IN2, OUTPUT);
+  pinMode(PUMP3_IN1, OUTPUT); pinMode(PUMP3_IN2, OUTPUT);
+  pinMode(PUMP4_IN1, OUTPUT); pinMode(PUMP4_IN2, OUTPUT);
+
+  analogWrite(LED1_PIN, 0);
+  analogWrite(LED2_PIN, 0);
+  digitalWrite(HEATER_RELAY_PIN, LOW);
+  digitalWrite(PUMP1_IN1, LOW); digitalWrite(PUMP1_IN2, LOW);
+  digitalWrite(PUMP2_IN1, LOW); digitalWrite(PUMP2_IN2, LOW);
+  digitalWrite(PUMP3_IN1, LOW); digitalWrite(PUMP3_IN2, LOW);
+  digitalWrite(PUMP4_IN1, LOW); digitalWrite(PUMP4_IN2, LOW);
+  printInstructions();
+}
+
+void loop() {
+  handleSerialCommands();
+  handleBackgroundTasks();
+}
+
+void printInstructions() {
+  Serial.println("\n--- 全功能生物检测控制系统 ---");
+  Serial.println("系统待机中，请输入 '场景: 指令' (例如: 核酸检测: 打开相机)");
+  Serial.println("\n--- 指令列表 ---");
+  Serial.println(" [核酸检测]: 打开/关闭相机, 加入/停止加入血清, 加入/停止加入石蜡油, 开始加热");
+  Serial.println(" [蛋白质检测]: 打开/关闭相机, 加入/停止加入血清, 加入/停止加入缓冲液");
+  Serial.println(" [阴道分泌物]: 开始检测 / 停止检测");
+  Serial.println(" [液体活检]: 开始检测 / 停止检测");
+  Serial.println("------------------------------------");
+}
+
+void handleBackgroundTasks() {
+  if (isHeating) {
+    unsigned long currentTime = millis();
+    if (currentTime - heatingStartTime >= HEATING_DURATION) {
+      isHeating = false;
+      digitalWrite(HEATER_RELAY_PIN, LOW);
+      Serial.print("任务完成: 已自动加热 ");
+      Serial.print(HEATING_DURATION / 1000);
+      Serial.println(" 秒。");
+      printInstructions();
+    } else if (currentTime - lastPrintTime >= 1000) {
+      lastPrintTime = currentTime;
+      Serial.print("当前已加热: ");
+      Serial.print((currentTime - heatingStartTime) / 1000);
+      Serial.println(" 秒");
+    }
+  }
+  if (isLiquidBiopsyRunning) {
+    digitalWrite(MOTOR_PUL_PIN, HIGH);
+    delayMicroseconds(MOTOR_PULSE_DELAY);
+    digitalWrite(MOTOR_PUL_PIN, LOW);
+    delayMicroseconds(MOTOR_PULSE_DELAY);
+  }
+}
+
+void handleSerialCommands() {
+  if (Serial.available() > 0) {
+    String fullCommand = Serial.readStringUntil('\n');
+    fullCommand.trim();
+    if (fullCommand.length() == 0) return;
+    Serial.print("\n>>> 指令收到: [");
+    Serial.print(fullCommand);
+    Serial.println("]");
+    int colonIndex = fullCommand.indexOf(':');
+    String context = "";
+    String action = "";
+    if (colonIndex != -1) {
+      context = fullCommand.substring(0, colonIndex);
+      action = fullCommand.substring(colonIndex + 1);
+      action.trim();
+    } else {
+      action = fullCommand;
+    }
+    if (context.equals("核酸检测")) handleNucleicAcidCommands(action);
+    else if (context.equals("蛋白质检测")) handleProteinCommands(action);
+    else if (context.equals("阴道分泌物")) handleVaginalSecretionsCommands(action);
+    else if (context.equals("液体活检")) handleLiquidBiopsyCommands(action);
+    else Serial.println("错误: 未知的场景或指令格式。");
+  }
+}
+
+void handleNucleicAcidCommands(String action) {
+  if (action.equals("打开相机")) {
+    analogWrite(LED1_PIN, LED1_BRIGHTNESS);
+    Serial.println("状态: [核酸检测] 灯源1已打开。");
+  } else if (action.equals("关闭相机")) {
+    analogWrite(LED1_PIN, 0);
+    Serial.println("状态: [核酸检测] 灯源1已关闭。");
+  } else if (action.equals("加入血清")) {
+    digitalWrite(PUMP1_IN1, HIGH); digitalWrite(PUMP1_IN2, LOW);
+    Serial.println("状态: [核酸检测] 蠕动泵1(血清)已启动。");
+  } else if (action.equals("停止加入血清")) {
+    digitalWrite(PUMP1_IN1, LOW); digitalWrite(PUMP1_IN2, LOW);
+    Serial.println("状态: [核酸检测] 蠕动泵1(血清)已停止。");
+  } else if (action.equals("加入石蜡油")) {
+    digitalWrite(PUMP2_IN1, HIGH); digitalWrite(PUMP2_IN2, LOW);
+    Serial.println("状态: [核酸检测] 蠕动泵2(石蜡油)已启动。");
+  } else if (action.equals("停止加入石蜡油")) {
+    digitalWrite(PUMP2_IN1, LOW); digitalWrite(PUMP2_IN2, LOW);
+    Serial.println("状态: [核酸检测] 蠕动泵2(石蜡油)已停止。");
+  } else if (action.equals("开始加热")) {
+    if (!isHeating) {
+      isHeating = true;
+      heatingStartTime = millis();
+      lastPrintTime = heatingStartTime;
+      digitalWrite(HEATER_RELAY_PIN, HIGH);
+      Serial.print("状态: [核酸检测] 加热任务启动，将自动运行 ");
+      Serial.print(HEATING_DURATION / 1000);
+      Serial.println(" 秒。");
+    } else {
+      Serial.println("提示: 当前有加热任务正在进行中。");
+    }
+  } else {
+    Serial.println("错误: [核酸检测] 场景下无此指令。");
+  }
+}
+
+void handleProteinCommands(String action) {
+  if (action.equals("打开相机")) {
+    analogWrite(LED1_PIN, LED1_BRIGHTNESS);
+    Serial.println("状态: [蛋白质检测] 灯源1已打开。");
+  } else if (action.equals("关闭相机")) {
+    analogWrite(LED1_PIN, 0);
+    Serial.println("状态: [蛋白质检测] 灯源1已关闭。");
+  } else if (action.equals("加入血清")) {
+    digitalWrite(PUMP3_IN1, HIGH); digitalWrite(PUMP3_IN2, LOW);
+    Serial.println("状态: [蛋白质检测] 蠕动泵3(血清)已启动。");
+  } else if (action.equals("停止加入血清")) {
+    digitalWrite(PUMP3_IN1, LOW); digitalWrite(PUMP3_IN2, LOW);
+    Serial.println("状态: [蛋白质检测] 蠕动泵3(血清)已停止。");
+  } else if (action.equals("加入缓冲液")) {
+    digitalWrite(PUMP4_IN1, HIGH); digitalWrite(PUMP4_IN2, LOW);
+    Serial.println("状态: [蛋白质检测] 蠕动泵4(缓冲液)已启动。");
+  } else if (action.equals("停止加入缓冲液")) {
+    digitalWrite(PUMP4_IN1, LOW); digitalWrite(PUMP4_IN2, LOW);
+    Serial.println("状态: [蛋白质检测] 蠕动泵4(缓冲液)已停止。");
+  } else {
+    Serial.println("错误: [蛋白质检测] 场景下无此指令。");
+  }
+}
+
+void handleVaginalSecretionsCommands(String action) {
+  if (action.equals("开始检测")) {
+    analogWrite(LED2_PIN, LED2_BRIGHTNESS);
+    Serial.println("状态: [阴道分泌物] 灯源2已打开。");
+  } else if (action.equals("停止检测")) {
+    analogWrite(LED2_PIN, 0);
+    Serial.println("状态: [阴道分泌物] 灯源2已关闭。");
+  } else {
+    Serial.println("错误: [阴道分泌物] 场景下无此指令。");
+  }
+}
+
+void handleLiquidBiopsyCommands(String action) {
+  if (action.equals("开始检测")) {
+    if (!isLiquidBiopsyRunning) {
+      isLiquidBiopsyRunning = true;
+      digitalWrite(MOTOR_DIR_PIN, HIGH);
+      analogWrite(LED2_PIN, LED2_BRIGHTNESS);
+      Serial.println("状态: [液体活检] 步进电机和灯源2已启动。");
+    } else {
+      Serial.println("提示: [液体活检] 任务已在运行中。");
+    }
+  } else if (action.equals("停止检测")) {
+    if (isLiquidBiopsyRunning) {
+      isLiquidBiopsyRunning = false;
+      analogWrite(LED2_PIN, 0);
+      Serial.println("状态: [液体活检] 步进电机和灯源2已停止。");
+    } else {
+      Serial.println("提示: [液体活检] 任务已经停止。");
+    }
+  } else {
+    Serial.println("错误: [液体活检] 场景下无此指令。");
+  }
+}
+
+
+================================================================================
+
+三、Arduino 独立测试 — LED 呼吸灯 / PWM 控制
+  来源: 1.txt
+  说明: 独立测试 LED 灯珠的 PWM 渐亮渐灭效果，引脚3。
+================================================================================
+
+// LED 引脚定义
+const int ledPin = 3;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  // 渐亮 (0 -> 255)
+  for (int brightness = 0; brightness <= 255; brightness++) {
+    analogWrite(ledPin, brightness);
+    delay(10);
+  }
+  // 渐灭 (255 -> 0)
+  for (int brightness = 255; brightness >= 0; brightness--) {
+    analogWrite(ledPin, brightness);
+    delay(10);
+  }
+}
+
+// --- 带串口输出版本 (10秒渐变) ---
+const int ledPinV2 = 3;
+const int stepDelay = 39; // 每步延39ms, 256步约10秒
+
+void setup2() {
+  pinMode(ledPinV2, OUTPUT);
+  Serial.begin(9600);
+  Serial.println("--- LED渐变控制程序启动 ---");
+  Serial.println("渐变周期: 约10秒/周期");
+}
+
+void loop2() {
+  Serial.println("--> 亮度增加");
+  for (int brightness = 0; brightness <= 255; brightness++) {
+    analogWrite(ledPinV2, brightness);
+    Serial.print("当前亮度: ");
+    Serial.println(brightness);
+    delay(stepDelay);
+  }
+  Serial.println("<-- 亮度降低");
+  for (int brightness = 255; brightness >= 0; brightness--) {
+    analogWrite(ledPinV2, brightness);
+    Serial.print("当前亮度: ");
+    Serial.println(brightness);
+    delay(stepDelay);
+  }
+}
+
+
+================================================================================
+
+四、Arduino 独立测试 — 步进电机
+  来源: 2.txt
+  说明: 独立测试步进电机，PUL=2, DIR=22, 脉冲间隔500us。
+================================================================================
+
+#include <Arduino.h>
+
+#define MOTOR_PUL 2
+#define MOTOR_DIR 22
+
+void setup() {
+  pinMode(MOTOR_PUL, OUTPUT);
+  pinMode(MOTOR_DIR, OUTPUT);
+  digitalWrite(MOTOR_DIR, HIGH); // 先设定一个方向
+}
+
+void loop() {
+  digitalWrite(MOTOR_PUL, HIGH);
+  delayMicroseconds(500);
+  digitalWrite(MOTOR_PUL, LOW);
+  delayMicroseconds(500);
+}
+
+
+================================================================================
+
+五、Arduino 独立测试 — 4路蠕动泵
+  来源: 3.txt
+  说明: 独立测试4路蠕动泵，依次每路转2秒，引脚26-33。
+================================================================================
+
+// 第一组蠕动泵引脚
+const int in1 = 26;
+const int in2 = 27;
+// 第二组
+const int in3 = 28;
+const int in4 = 29;
+// 第三组
+const int in5 = 30;
+const int in6 = 31;
+// 第四组
+const int in7 = 32;
+const int in8 = 33;
+
+void setup() {
+  pinMode(in1, OUTPUT); pinMode(in2, OUTPUT);
+  pinMode(in3, OUTPUT); pinMode(in4, OUTPUT);
+  pinMode(in5, OUTPUT); pinMode(in6, OUTPUT);
+  pinMode(in7, OUTPUT); pinMode(in8, OUTPUT);
+
+  // 初始全停
+  digitalWrite(in1, LOW); digitalWrite(in2, LOW);
+  digitalWrite(in3, LOW); digitalWrite(in4, LOW);
+  digitalWrite(in5, LOW); digitalWrite(in6, LOW);
+  digitalWrite(in7, LOW); digitalWrite(in8, LOW);
+}
+
+void loop() {
+  // 泵1 转2秒
+  digitalWrite(in1, HIGH); digitalWrite(in2, LOW);
+  delay(2000);
+  digitalWrite(in1, LOW); digitalWrite(in2, LOW);
+  delay(500);
+  // 泵2 转2秒
+  digitalWrite(in3, HIGH); digitalWrite(in4, LOW);
+  delay(2000);
+  digitalWrite(in3, LOW); digitalWrite(in4, LOW);
+  delay(500);
+  // 泵3 转2秒
+  digitalWrite(in5, HIGH); digitalWrite(in6, LOW);
+  delay(2000);
+  digitalWrite(in5, LOW); digitalWrite(in6, LOW);
+  delay(500);
+  // 泵4 转2秒
+  digitalWrite(in7, HIGH); digitalWrite(in8, LOW);
+  delay(2000);
+  digitalWrite(in7, LOW); digitalWrite(in8, LOW);
+  delay(1000);
+}
+
+
+================================================================================
+
+六、Arduino 独立测试 — 继电器定时加热
+  来源: 4.txt
+  说明: 独立测试继电器加热，引脚3，支持串口指令"开始加热"，自动定时15秒。
+================================================================================
+
+const int relayPin = 3;
+const unsigned long HEATING_DURATION = 15000; // 15秒
+bool isHeating = false;
+unsigned long heatingStartTime = 0;
+unsigned long lastPrintTime = 0;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(relayPin, OUTPUT);
+  digitalWrite(relayPin, LOW);
+  Serial.println("--- 自动定时加热控制 ---");
+  Serial.print("发送 '开始加热' 启动一次 ");
+  Serial.print(HEATING_DURATION / 1000);
+  Serial.println(" 秒的加热任务");
+  Serial.println("当前状态: 待机中，等待指令...");
+}
+
+void loop() {
+  // 监听串口指令
+  if (Serial.available() > 0) {
+    String command = Serial.readStringUntil('\n');
+    command.trim();
+    if (command.equals("开始加热")) {
+      if (!isHeating) {
+        isHeating = true;
+        heatingStartTime = millis();
+        lastPrintTime = heatingStartTime;
+        digitalWrite(relayPin, HIGH);
+        Serial.println("\n>>> 指令收到: [开始加热]");
+        Serial.print("状态: 加热任务启动，将自动运行 ");
+        Serial.print(HEATING_DURATION / 1000);
+        Serial.println(" 秒。");
+      } else {
+        Serial.println("提示: 当前有加热任务正在进行中。");
+      }
+    }
+  }
+  // 自动计时停止逻辑
+  if (isHeating) {
+    unsigned long currentTime = millis();
+    if (currentTime - heatingStartTime >= HEATING_DURATION) {
+      isHeating = false;
+      digitalWrite(relayPin, LOW);
+      Serial.print("任务完成: 已自动加热 ");
+      Serial.print(HEATING_DURATION / 1000);
+      Serial.println(" 秒。");
+    } else if (currentTime - lastPrintTime >= 1000) {
+      lastPrintTime = currentTime;
+      Serial.print("当前已加热: ");
+      Serial.print((currentTime - heatingStartTime) / 1000);
+      Serial.println(" 秒");
+    }
+  }
+}
+
+// --- 简单循环版 ---
+void loop_simple() {
+  digitalWrite(relayPin, HIGH); // 开10秒
+  delay(10000);
+  digitalWrite(relayPin, LOW);  // 关5秒
+  delay(5000);
+}
+
+
+================================================================================
+
+七、Python 测试 — OpenCV USB 摄像头
+  来源: 5.txt
+  说明: 独立测试 USB 摄像头，使用 OpenCV 捕获并显示画面，按 'q' 退出。
+================================================================================
+
+import cv2
+import os
+import sys
+import contextlib
+
+@contextlib.contextmanager
+def suppress_stderr():
+    with open(os.devnull, 'w') as devnull:
+        old_stderr = sys.stderr
+        sys.stderr = devnull
+        try:
+            yield
+        finally:
+            sys.stderr = old_stderr
+
+# 初始化摄像头
+cap = cv2.VideoCapture(0)
+
+if not cap.isOpened():
+    print("Camera failed to open")
+    exit()
+
+# 设置分辨率
+cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+
+while True:
+    ret, frame = cap.read()
+    if not ret:
+        print("Failed to read frame")
+        break
+    with suppress_stderr():
+        cv2.imshow('Camera', frame)
+    if cv2.waitKey(1) & 0xFF == ord('q'):
+        break
+
+cap.release()
+cv2.destroyAllWindows()
+
+
+================================================================================
+
+八、Arduino 传感器测试 — DS18B20 温度传感器
+  来源: pt100.txt
+  说明: 独立测试 DS18B20（PT100）数字温度传感器，数据线接引脚2。
+================================================================================
+
+#include <OneWire.h>
+#include <DallasTemperature.h>
+
+#define ONE_WIRE_BUS 2
+
+OneWire oneWire(ONE_WIRE_BUS);
+DallasTemperature sensors(&oneWire);
+
+void setup() {
+  Serial.begin(9600);
+  Serial.println("DS18B20 温度测试开始...");
+  sensors.begin();
+}
+
+void loop() {
+  Serial.print("正在请求温度...");
+  sensors.requestTemperatures();
+  Serial.println("完成");
+
+  float tempC = sensors.getTempCByIndex(0);
+
+  if(tempC != DEVICE_DISCONNECTED_C) {
+    Serial.print("当前温度为: ");
+    Serial.print(tempC);
+    Serial.println(" °C");
+  } else {
+    Serial.println("错误：未能读取到温度数据，请检查接线！");
+  }
+
+  delay(2000);
+}
+
+
+================================================================================
+  文件索引
+================================================================================
+
+| 序号 | 原始文件        | 内容描述                     | 语言   |
+|------|----------------|-----------------------------|--------|
+| 一   | 520.txt        | Arduino 主控-恒温版(MAX6675) | C++    |
+| 二   | 整合.txt/all.txt| Arduino 主控-定时版(15秒)   | C++    |
+| 三   | 1.txt          | LED PWM 呼吸灯测试           | C++    |
+| 四   | 2.txt          | 步进电机脉冲测试             | C++    |
+| 五   | 3.txt          | 4路蠕动泵依次测试            | C++    |
+| 六   | 4.txt          | 继电器定时加热测试           | C++    |
+| 七   | 5.txt          | OpenCV USB摄像头捕获         | Python |
+| 八   | pt100.txt      | DS18B20温度传感器测试        | C++    |
+
+================================================================================
+  引脚分配速查表
+================================================================================
+
+| 引脚 | 功能         | 模块   |
+|------|-------------|--------|
+| 2    | 步进电机 PUL  | 液体活检 |
+| 3    | LED1 (PWM)   | 核酸/蛋白质 |
+| 4    | 加热继电器   | 核酸检测 |
+| 5    | LED2 (PWM)   | 阴道分泌物/CTC |
+| 10   | MAX6675 CS   | 热电偶 |
+| 22   | 步进电机 DIR  | 液体活检 |
+| 26-27| 蠕动泵1      | 核酸-血清 |
+| 28-29| 蠕动泵2      | 核酸-石蜡油 |
+| 30-31| 蠕动泵3      | 蛋白-血清 |
+| 32-33| 蠕动泵4      | 蛋白-缓冲液 |
+| 50   | MAX6675 SO   | 热电偶 |
+| 52   | MAX6675 CLK  | 热电偶 |
+
+================================================================================
+  整理完毕
+================================================================================

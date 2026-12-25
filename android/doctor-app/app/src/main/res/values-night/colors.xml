@@ -1,0 +1,22 @@
+<resources>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorPrimary">#67EA94</color>
+    <color name="colorPrimaryDark">#67EA94</color>
+    <color name="colorMsg">#F2F2F2</color>
+    <color name="colorMyMsg">#EDEAF4</color>
+    <color name="colorAdvancedBackground">#FFFFFF</color>
+    <color name="colorIconTint">#000000</color>
+    <color name="colorMenuItem">#000000</color>
+    <color name="selectedColor">#67EA94</color>
+    <color name="unselectedColor">#212121</color>
+    <color name="buttonColor">#67EA94</color>
+    <color name="colourGrey">#535353</color>
+    <color name="colorAnnotation">#0288D1</color>
+    <color name="toolbarBackground">#67EA94</color>
+    <color name="toolbarText">#FFFFFF</color>
+    <color name="gray">#808080</color> <!-- 添加灰色颜色定义 -->
+    <color name="blockDefaultColor">#A9A9A9</color> <!-- Example color -->
+    <color name="blockGreen">#00FF00</color>         <!-- Example color -->
+    <color name="blockRed">#FF0000</color>           <!-- Example color -->
+    <color name="selectedItemColor">#808080</color>  <!-- Example color -->
+</resources>

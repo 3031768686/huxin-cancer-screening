@@ -1,0 +1,19 @@
+<resources>
+    <!--
+      基础应用主题 (日间模式).
+      这个主题继承了 Material Components 的 DayNight 主题，并关闭了默认的 ActionBar。
+      它只定义了最核心的颜色，最大限度地减少对布局文件中控件样式的意外影响。
+    -->
+    <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- 主要品牌颜色. -->
+        <!-- MaterialButton 等组件会默认使用这个颜色 -->
+        <item name="colorPrimary">@color/pink_light</item>
+
+        <!-- 在主要品牌颜色之上的文本和图标颜色. -->
+        <item name="colorOnPrimary">@color/pink_light</item>
+
+        <!-- 状态栏颜色. (可选, 但推荐设置) -->
+        <item name="android:statusBarColor">?attr/colorPrimary</item>
+    </style>
+
+</resources>

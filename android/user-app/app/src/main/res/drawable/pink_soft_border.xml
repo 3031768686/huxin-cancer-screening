@@ -1,0 +1,8 @@
+<!-- res/drawable/pink_soft_border.xml -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="16dp"/>
+    <stroke
+        android:width="1.5dp"
+        android:color="#FFCDD2"/> <!-- 50%透明度的浅粉 -->
+    <solid android:color="#FFF9F9"/> <!-- 极浅粉背景 -->
+</shape>

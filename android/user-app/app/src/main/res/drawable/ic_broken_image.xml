@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="#9E9E9E">
+
+    <!-- 图片框 -->
+    <path
+        android:strokeColor="#9E9E9E"
+        android:strokeWidth="1"
+        android:fillColor="#00000000"
+        android:pathData="M4,4 L20,4 L20,20 L4,20 Z" />
+
+    <!-- 山形图标 -->
+    <path
+        android:fillColor="#9E9E9E"
+        android:pathData="M8,12 L12,8 L16,12 L14,16 L10,16 Z" />
+
+    <!-- 禁止线 -->
+    <path
+        android:strokeColor="#FF5252"
+        android:strokeWidth="1.5"
+        android:fillColor="#00000000"
+        android:pathData="M8,16 L16,8" />
+
+</vector>
