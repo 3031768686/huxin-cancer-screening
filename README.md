@@ -191,7 +191,6 @@ bash scripts/run_server.sh          # 等价于：cd detector && python3 my_serv
 |---|---|---|
 | **朱添强（队长 / 技术负责人）** | 物联网工程 | 项目统筹与整体技术方案；嵌入式端（RK3576 + Arduino 固件 + Python 边缘服务）；医生端与用户端 Android App；Spring Boot 后端与 MySQL 数据库；AI 多模态接入（Qwen-VL-Max）与算法集成；微流控检测流程、硬件选型、结构联调与测试；Web 终端、技术文档与答辩材料 |
 
-- **团队协作成员**：刘春丽、王博、方润雨、范宇航、白晰、李宣辰（参与实验、测试、资料整理与答辩支持）
 - **指导教师**：田辉（讲师，网络空间安全学院）、孙圆圆（副研究员，郑州大学第一附属医院）
 - **致谢**：海康机器视觉 MVS SDK、OpenCV、Flask、Arduino 社区、Meshtastic-Android 等开源项目
 
