@@ -72,7 +72,7 @@
 │   ├── 获奖证书/              3 项竞赛获奖证书原图与获奖信息
 │   ├── 硬件设计/              硬件线路图、BOM、实物照片、STEP 模型/工程图、检测指标
 │   ├── 测试与指标/            整机指标、算法口径指标、7 份临床参考指标文档
-│   └── 作品材料/              作品报告、信息概要表、项目计划书、需求分析、答辩说明
+│   └── 作品材料/              作品报告、项目计划书、需求分析、答辩说明（已剔除含个人信息文件）
 ├── detector/                  RK3576 边端主程序（Python）
 ├── firmware/                  Arduino Mega 2560 固件（.ino）
 ├── display/                   展台展示屏 / 开机壁纸脚本
@@ -196,8 +196,9 @@ bash scripts/run_server.sh          # 等价于：cd detector && python3 my_serv
 
 ## 10. License
 
+- 本项目代码与文档采用 **MIT License** 开源，详见根目录 [`LICENSE`](LICENSE)。
 - `android/doctor-app/` 基于 [Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android) 二次开发，**沿用其 GPL-3.0 许可证**（见 `android/doctor-app/LICENSE`）。
-- 其余代码与文档的许可证**尚未确定**：开源前请与团队成员、指导教师及学校确认，选择许可证（如 MIT / Apache-2.0）或在根目录添加“版权所有”声明及 `LICENSE` 文件。
+- 本项目仅用于竞赛展示与教学，不构成医疗诊断依据。
 
 ## 11. 免责声明
 
